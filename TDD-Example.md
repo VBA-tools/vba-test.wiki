@@ -1,4 +1,4 @@
-Testing an `Add` macro
+This example goes through the entire process of TDD (Red-Green-Refactor) for writing an `Add` macro
 
 1.  Stub out the `Add` method with the desired signature (input and output types), but leave the method body blank.
     (You want to set up the tests before writing any code)
