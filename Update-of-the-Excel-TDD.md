@@ -3,7 +3,8 @@ Hi man,
 I really like the TDD classes and I probably use them quite a lot in Excel.
 However, I have encountered an issue, which is not tracked. E.g., if the test fails, because of some error, it is not encountered in the report. This is the case:
 
-`Public Sub TDD_TEST()
+`
+Public Sub TDD_TEST()
    On Error Resume Next   
     Dim specs                       As New SpecSuite
     
@@ -12,7 +13,8 @@ However, I have encountered an issue, which is not tracked. E.g., if the test fa
     
     InlineRunner.RunSuite specs
    On Error GoTo 0
-End Sub`
+End Sub
+`
 
 It would return just 
 
