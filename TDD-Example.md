@@ -3,7 +3,7 @@ This example goes through the entire process of TDD (Red-Green-Refactor) for wri
 1.  Stub out the `Add` method with the desired signature (input and output types), but leave the method body blank.
     (You want to set up the tests before writing any code)
 
-    ```VB
+    ```vb
     Function Add(A As Double, B As Double) As Double
 
     End Function
@@ -11,35 +11,37 @@ This example goes through the entire process of TDD (Red-Green-Refactor) for wri
 
 2.  Add initial specs for the method
     
-    ```VB
-    Sub Specs()
+    ```vb
+    Public Function Specs() As SpecSuite
         ' Create a new collection of specs
-        On Error Resume Next
-        Dim Specs As New SpecSuite
+        Set Specs = New SpecSuite
+        Specs.Description = "Add"
+
+        ' Report results to Immediate Window
+        ' (ctrl + g or View > Immediate Window)
+        Dim Reporter As New ImmediateReporter
+        Reporter.ListenTo Specs
 
         ' Describe the desired behavior
-        With Specs.It("should add two numbers")
+        With Specs.It("should add 2 numbers")
             ' Test the desired behavior
             .Expect(Add(2, 2)).ToEqual 4
             .Expect(Add(3, -1)).ToEqual 2
             .Expect(Add(-1, -2)).ToEqual -3
         End With
-
-        ' Run the specs inline (in the Immediate window)
-        InlineRunner.RunSuite Specs
     End Sub
     ```
 
 3.  (Red) Open the immediate window (Ctrl+g or View > Immediate Window) and 
     run the specs (F5) before writing the `Add` method to verify that the tests are currently failing (running properly since no code has been written yet)
 
-    ```VB
-    = FAIL (1 of 1 failed) ==========================
-    X should add 2 numbers
-      Expected 0 to equal 4
-      Expected 0 to equal 2
-      Expected 0 to equal -3
-    ===
+    ```vb
+    ' === Add ===
+    ' X should add 2 numbers
+    '   Expected 0 to equal 4
+    '   Expected 0 to equal 2
+    '   Expected 0 to equal -3
+    ' = FAIL (1 of 1 failed) =
     ' Failure is a good thing! It means our tests are working since we haven't written Add yet
     ```
 
@@ -50,29 +52,37 @@ This example goes through the entire process of TDD (Red-Green-Refactor) for wri
         Add = A + B
     End Function
 
-    = PASS (1 of 1 passed) ==========================
+    ' === Add ===
+    ' + should add 2 numbers
+    ' = PASS (1 of 1 passed) =
     ' Success!
     ```
 
 5.  (Refactor) Let's say you wanted to expand the Add method to allow for any number of arguments. Start with a refactor of the currently tested behavior.
 
-    ```VB
+    ```vb
     Function Add(ParamArray Values() As Variant) As Double
         Add = Values(0) + Values(1)
     End Function
 
-    = PASS (1 of 1 passed) ==========================
-    ' Success!
+    ' === Add ===
+    ' + should add 2 numbers
+    ' = PASS (1 of 1 passed) =
+    ' Good!
     ```
 
 6.  Then add specs for the desired new behavior that will fail initially
 
-    ```VB
-    Sub Specs()
-        On Error Resume Next
-        Dim Specs As New SpecSuite
+    ```vb
+    Public Function Specs() As SpecSuite
+        Set Specs = New SpecSuite
+        Specs.Description = "Add"
 
-        With Specs.It("should add two numbers")
+        Dim Reporter As New ImmediateReporter
+        Reporter.ListenTo Specs
+
+        With Specs.It("should add 2 numbers")
+            ' Test the desired behavior
             .Expect(Add(2, 2)).ToEqual 4
             .Expect(Add(3, -1)).ToEqual 2
             .Expect(Add(-1, -2)).ToEqual -3
@@ -82,15 +92,14 @@ This example goes through the entire process of TDD (Red-Green-Refactor) for wri
             .Expect(Add(1, 2, 3)).ToEqual 6
             .Expect(Add(1, 2, 3, 4)).ToEqual 10
         End With
-
-        InlineRunner.RunSuite Specs
     End Sub
 
-    = FAIL (1 of 2 failed) ==========================
-    X should add any number of numbers
-      Expected 3 to equal 6
-      Expected 3 to equal 10
-    ===
+    ' === Add ===
+    ' + should add 2 numbers
+    ' X should add any number of numbers
+    '   Expected 3 to equal 6
+    '   Expected 3 to equal 10
+    ' = FAIL (1 of 2 failed) =
     ' Failure is ok, we haven't written this functionality yet
     ```
 
@@ -106,6 +115,9 @@ This example goes through the entire process of TDD (Red-Green-Refactor) for wri
         Next i
     End Function
 
-    = PASS (2 of 2 passed) ==========================
+    ' === Add ===
+    ' + should add 2 numbers
+    ' + should add any number of numbers
+    ' = PASS (2 of 2 passed) =
     ' Woohoo!
     ```
