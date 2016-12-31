@@ -1,4 +1,4 @@
-Bring the reliability of other programming realms to Excel with Test-Driven Development for Excel.
+Bring the reliability of other programming realms to VBA with Test-Driven Development (TDD) for VBA on Windows and Mac.
 
-- [TDD Example](https://github.com/timhall/Excel-TDD/wiki/TDD-Example)
-- [Workbook Runner Example](https://github.com/timhall/Excel-TDD/wiki/Workbook-Runner-Example)
+- [TDD Example](https://github.com/VBA-tools/VBA-TDD/wiki/TDD-Example)
+- [Excel Example](https://github.com/VBA-tools/VBA-TDD/wiki/Excel-Example)
