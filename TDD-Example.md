@@ -29,7 +29,7 @@ This example goes through the entire process of TDD (Red-Green-Refactor) for wri
             .Expect(Add(3, -1)).ToEqual 2
             .Expect(Add(-1, -2)).ToEqual -3
         End With
-    End Sub
+    End Function
     ```
 
 3.  (Red) Open the immediate window (Ctrl+g or View > Immediate Window) and 
@@ -92,7 +92,7 @@ This example goes through the entire process of TDD (Red-Green-Refactor) for wri
             .Expect(Add(1, 2, 3)).ToEqual 6
             .Expect(Add(1, 2, 3, 4)).ToEqual 10
         End With
-    End Sub
+    End Function
 
     ' === Add ===
     ' + should add 2 numbers
